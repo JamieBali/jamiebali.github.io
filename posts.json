@@ -2,9 +2,10 @@
   {
     "title": "Colordle makes my collegues very sad",
     "date": "2026-02-09T19:00:00+00:00",
-    "description": "Let me introduce you to a game called Colordle. Colordle is a simple game where you have to guess the name of a colour. The only clue you get is a percentage score of how close you were with your…",
+    "description": "A brute force approach to solving the daily Colordle puzzle, all within a single bookmarklet.",
     "tags": [
-      "Javascript"
+      "Javascript",
+      "Games"
     ],
     "file": "2026-02-09-Colordle.markdown",
     "url": "post.html?id=Colordle"
@@ -12,9 +13,10 @@
   {
     "title": "Categorising Support Ticket Quality",
     "date": "2025-05-24T16:00:00+00:00",
-    "description": "Part of our termly review where I work, we have a bunch of analysis done on our ticket work including resolve counts, ticket prioritisation, and analysis of the \"quality of support ticket comments\"…",
+    "description": "A collection of AI approaches to text quality classification.",
     "tags": [
-      "AI"
+      "AI",
+      "Classification"
     ],
     "file": "2025-05-30-SupportTicketCategorisation.markdown",
     "url": "post.html?id=SupportTicketCategorisation"
@@ -22,7 +24,7 @@
   {
     "title": "Recreating the Pokemon Snap Camera",
     "date": "2025-05-24T16:00:00+00:00",
-    "description": "I had a plan for a game a while ago in which you play as a photographer working for a newspaper company. Your goal is to wander around, interviewing people, investigating, and most importantly taking…",
+    "description": "Learning Godot script by recreating a basic version of the camera system from Pokemon Snap",
     "tags": [
       "Godot"
     ],
@@ -32,9 +34,11 @@
   {
     "title": "Fun With Flags",
     "date": "2025-04-17T16:00:00+00:00",
-    "description": "I like neural networks. I think they are incredibly powerful and, while they have some obvious drawbacks like training data requirement, I think they have an incredible amount of Pros as well. This…",
+    "description": "How small can a flag be before a dense neural net can no longer identify it?",
     "tags": [
-      "AI"
+      "AI",
+      "Classification",
+      "Neural Networks"
     ],
     "file": "2025-04-17-FunWithFlags.markdown",
     "url": "post.html?id=FunWithFlags"
@@ -42,9 +46,10 @@
   {
     "title": "Raspberry Pi SQL Server",
     "date": "2025-02-09T16:00:00+00:00",
-    "description": "One of my recent projects requires a Database that I can use to store and retrieve data. Now I could use Azure or AWS, but Azure requries that I have an Azure subscription to be able to deploy their…",
+    "description": "Documentation of steps to assemble a MariaDB Database on my Raspberry Pi cluster.",
     "tags": [
-      "raspberry-pi"
+      "Raspberry Pi",
+      "Homelab"
     ],
     "file": "2025-02-09-RPi-SQL.markdown",
     "url": "post.html?id=RPi-SQL"
@@ -52,9 +57,9 @@
   {
     "title": "GitHub Actions and Duolingo",
     "date": "2025-01-22T23:00:00+01:00",
-    "description": "Some GitHub profiles are really cool. Mine is trash. Let's fix that. Obviously we can add badges, and blocks made by other people, but I want something unique. Something a bit more stand out.",
+    "description": "A banner for my Github profile to flex my Duolingo streak.",
     "tags": [
-      "github"
+      "Github"
     ],
     "file": "2025-01-22-Duolingo-Streak-Counter.markdown",
     "url": "post.html?id=Duolingo-Streak-Counter"
@@ -62,9 +67,9 @@
   {
     "title": "Digital Signage Driven Through Raspberry Pis",
     "date": "2025-01-18T13:00:00+01:00",
-    "description": "A few months ago I was investigating some digital signage solutions for work and came across a lot of resources and options that didn't fully fit the restrictive conditions I needed to produce a…",
+    "description": "or; How to save on the insane price of Digital Signage by producing janky in-house solutions.",
     "tags": [
-      "raspberry-pi"
+      "Raspberry Pi"
     ],
     "file": "2025-01-18-Digital-Signage.markdown",
     "url": "post.html?id=Digital-Signage"
@@ -72,9 +77,10 @@
   {
     "title": "Raspberry Pi Config",
     "date": "2024-10-19T18:00:00+01:00",
-    "description": "This here is a list of some linux commands I've been running set set up a couple of the machines in my Raspberry Pi Cluster. These are mostly for personal reference, but may be helpful for anyone…",
+    "description": "A dump of linux commands to be run when configuring new devices for my Raspberry Pi cluster in my homelab.",
     "tags": [
-      "raspberry-pi"
+      "Raspberry Pi",
+      "Homelab"
     ],
     "file": "2024-10-19-RPi-Config.markdown",
     "url": "post.html?id=RPi-Config"
