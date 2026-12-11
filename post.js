@@ -25,9 +25,11 @@ async function load() {
   const post = (await index.json()).find((p) => p.url === `post.html?id=${id}`);
   if (!post) return fail("Post not found.");
 
-  const res = await fetch(`posts/${id}.md`, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`posts/${id}.md returned ${res.status}`);
-  const markdown = await res.text();
+  if (!/^[\w.-]+$/.test(post.file || "")) return fail("Post not found.");
+  const res = await fetch(`_posts/${post.file}`, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`_posts/${post.file} returned ${res.status}`);
+  // Single source of truth: strip the front matter from the original post file.
+  const markdown = (await res.text()).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
 
   document.title = `${post.title} · Jamie Bali`;
   $("post-title").textContent = post.title;

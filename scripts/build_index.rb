@@ -1,7 +1,9 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Builds blog-grid/posts.json from the front matter of every file in _posts.
+# Builds static-site/posts.json (the index) from the front matter of every file in
+# static-site/_posts. The post pages read the markdown straight from _posts, so there
+# is only one copy of each post.
 # Standard library only. Run from anywhere: ruby scripts/build_index.rb
 
 require 'yaml'
@@ -11,10 +13,9 @@ require 'time'
 require 'fileutils'
 
 ROOT      = File.expand_path('..', __dir__)
-POSTS_DIR = File.join(ROOT, '_posts')
 SITE_DIR  = File.join(ROOT, 'static-site')
+POSTS_DIR = File.join(SITE_DIR, '_posts')
 OUT_FILE  = File.join(SITE_DIR, 'posts.json')
-BODY_DIR  = File.join(SITE_DIR, 'posts')   # one <slug>.md (front matter stripped) per post
 MAX_DESC  = 200
 
 # Reduce a markdown/HTML paragraph to plain text.
@@ -86,23 +87,19 @@ def build_post(path)
     # An explicit front matter `description` wins; otherwise fall back to the first paragraph.
     'description' => explicit_desc.empty? ? truncate(first_paragraph(body), MAX_DESC) : explicit_desc,
     'tags'        => tags,
+    'file'        => filename,                 # read by post.js from _posts/<file>
     'url'         => "post.html?id=#{slug}"
   }
-  [entry, slug, body]
+  [entry, slug]
 end
 
 built = Dir.glob(File.join(POSTS_DIR, '*.{markdown,md}')).sort.map { |p| build_post(p) }
 
-slugs = built.map { |_, slug, _| slug }
+slugs = built.map { |_, slug| slug }
 dupes = slugs.select { |x| slugs.count(x) > 1 }.uniq
 raise "Duplicate post slugs: #{dupes.join(', ')}" unless dupes.empty?
-
-# Rewrite the bodies directory so deleted posts do not linger.
-FileUtils.rm_rf(BODY_DIR)
-FileUtils.mkdir_p(BODY_DIR)
-built.each { |_, slug, body| File.write(File.join(BODY_DIR, "#{slug}.md"), body.sub(/\A\n+/, '')) }
 
 posts = built.map(&:first).sort_by { |p| p['date'] }.reverse
 
 File.write(OUT_FILE, JSON.pretty_generate(posts) + "\n")
-puts "Wrote #{posts.length} posts to #{OUT_FILE} and #{BODY_DIR}"
+puts "Wrote #{posts.length} posts to #{OUT_FILE}"
