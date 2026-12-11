@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <script>
+    // Old Jekyll URLs look like /category/2025/01/18/Title.html -> /post.html?id=Title
+    // (Assumes the site is served from the domain root, as jamiebali.github.io is.)
+    (function () {
+      var m = location.pathname.match(/\/(\d{4})\/(\d{2})\/(\d{2})\/([\w.-]+?)(?:\.html)?\/?$/);
+      location.replace(m ? "/post.html?id=" + encodeURIComponent(m[4]) : "/");
+    })();
+  </script>
+</head>
+<body><p>Redirecting… <a href="/">Home</a></p></body>
+</html>
