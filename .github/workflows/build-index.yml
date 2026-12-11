@@ -21,13 +21,13 @@ jobs:
         with:
           ruby-version: '3.3'
 
-      - name: Generate static-site/posts.json
+      - name: Generate posts.json
         run: ruby scripts/build_index.rb
 
       - name: Commit updated index
         run: |
-          git add static-site/posts.json
-          if git diff --cached --quiet -- static-site/posts.json; then
+          git add posts.json
+          if git diff --cached --quiet -- posts.json; then
             echo "Index unchanged."
             exit 0
           fi
