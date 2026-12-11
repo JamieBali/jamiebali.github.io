@@ -2,7 +2,8 @@
 layout: post
 title:  "Recreating the Pokemon Snap Camera"
 date:   2025-05-24 16:00:00 +0000
-categories: Godot
+description: "Learning Godot script by recreating a basic version of the camera system from Pokemon Snap"
+categories: [Godot]
 ---
 
 I had a plan for a game a while ago in which you play as a photographer working for a newspaper company. Your goal is to wander around, interviewing people, investigating, and most importantly taking photos. While I don't have a full concept ready, the first step is to get the Camera working. 
@@ -16,7 +17,6 @@ My plan for how this system will work is based on the camera from Pokemon Snap. 
 When the "take picture" button is pressed, a series of rays will be fired out from the player camera. Each of these rays will eventually colide with either a Pokemon or an environment object. We can then sum up the objects detected to determine what proportion of the image contains specific features. 
 
 Pokemon Snap's camera system has a couple more features too, primarily that it is able to identify the pose of the Pokemon, the direction they're facing, and much more. For the time being, my system will not include these features, but I want to ensure that it's easy enough to modify this system to include these features in the future.
-
 
 # Design
 

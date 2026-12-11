@@ -2,10 +2,11 @@
 layout: post
 title:  "Digital Signage Driven Through Raspberry Pis"
 date:   2025-01-18 13:00:00 +0100
-categories: raspberry-pi
+description: "or; How to save on the insane price of Digital Signage by producing janky in-house solutions."
+categories: [Raspberry Pi]
 ---
 
-A few months ago I was investigating some digital signage solutions for work and came across a lot of resources and options that didn't fully fit the restrictive conditions I needed to produce a solution in. That aside, something like this would be helpful on *the commune* so I built an in-house solution.
+A few months ago I was investigating some digital signage solutions for work and came across a lot of resources and options that didn't fully fit the restrictive conditions I needed to produce a solution in. In addition to wanting to save as much as possible, and also in the interest of having a system like that that I want to keep for other purposes, I have opted to build an in-house solution.
 
 ## Part 1 : Hardware
 
@@ -83,13 +84,13 @@ The remaining steps here are optional:
 
 # 3. Reboots
 
-Oh reboots, my best friend. The saviour of all. Fixer of 99% of the issues I've had with any machine. Turns out machines that aren't designed to be always-on should't be always-on, and the Pi is no exception.
+Oh reboots, my best friend. The saviour of all. Fixer of 99% of the issues I've had with any machine. Turns out machines that aren't designed to be always-on should't be always-on. Raspberry Pi's are sort of designed to be kept running for a while, but reboots are definitely helpful for maintenance and to just keep the device generally healthy.
 
 I've set up reboots on linux machines before so it's as simple as running `sudo nano /etc/crontab` and adding a new line for the reboot
 
 I like to do reboots at 4am as that is definitely the deadest time. We have people up until 3am sometimes, and people awake at 5am sometimes, so 4am is a nice middle ground. Not that these digital signage machines really care about the time they reboot as long as it's not mid-day
 
-I have added a new crontab line very simply
+I have added a new cron line very simply
 
 `0  4    * * *   root    reboot`
 
@@ -97,9 +98,9 @@ I have added a new crontab line very simply
 
 We've fed an ethernet cable from the nearest port to the TV, hiding it in the cornice so it looks nice.
 
-Power to the TV comes from a cable attached to the wall under a plastic sheath, and the power to the pi comes directly from the TV.
+Power to the TV comes from a cable attached to the wall under a plastic sheath, and the power to the pi comes directly from the TV through a low-power USB connection. It's below what I'd typically run for a Pi, but it's entirely sufficient for the model we're running.
 
-To mounth the Pi to the TV, I've 3d-printed a small basket which hooks onto the mounth we've used to attach the TV to the wall.
+To mounth the Pi to the TV, I've 3d-printed a small basket which hooks onto the mount we've used to attach the TV to the wall.
 
 ## Part 3 : The Code
 
@@ -119,7 +120,7 @@ We use the `os` and `PIL` libraries to grab the images from a remote fileshare t
 
 {% highlight python %}
     # Randomly select an image path
-    image_path = random.choice(os.listdir("\\\\[Storage Machine Path]\\NVMe\\DigitalSignage\\"))
+    image_path = random.choice(os.listdir("\\\\[Storage Machine Path]\\DigitalSignage\\"))
 {% endhighlight %}
 
 These images are re-scaled if required so that they fit to the *height* of the screen. We're maintaining the image ratio to ensure that there isn't stretching which will cause text to be unreadable - the suggestion is that all monitors should be the same dimensions so that a template can be provided for all displayed images.
@@ -127,7 +128,7 @@ These images are re-scaled if required so that they fit to the *height* of the s
 {% highlight python %}
     # Load the image using PIL
     # We have to append the storage machine path again as the random.choice only returns the file name.
-    image = Image.open("\\\\[Storage Machine Path]\\NVMe\\DigitalSignage\\" + image_path)
+    image = Image.open("\\\\[Storage Machine Path]\\DigitalSignage\\" + image_path)
     iw = image.width
     ih = image.height
     h = root.winfo_screenheight()
@@ -196,10 +197,10 @@ In the worry that this is becoming too long, I've had the following ideas and su
 Currently, no we can't. I'm not entirely sure if tkinter can support videos or gifs, and I'm fairly certain PIL can't. It's worth investigating if this is something we'd actually want to be doing, but not 100% sure if we actually have any videos we'd want to display here.
 
 2\. Images sometimes stay up for longer than 2 minutes
-This isn't true - what is actually happening is the random image selection is picking the same image twice in a row, so maybe we need to implement something to prevent the same image from repeating like this.
+This isn't true - what is actually happening is the random image selection is picking the same image twice in a row, and there should be an easy solution to just re-generate the random image if the current and newly picked ones are the same. Alternatively, and the option that has been chosen ultimately for all our options, is just a rotating list of images that show sequentially without randomness. This is probably the option that we'll always stick with as I have no reason to change it otherwise, which is why I haven't bothered to implement this extremely easy fix.
 
-3\. Is there a better way we can manage this instead of just putting file into a fileshare?
-Yes, probably, and I have some *ideas* which you'll see in version 1.1, coming at some point maybe.
-
-4\. Installation is a pain. Can we set up switches or clps?
+3\. Installation is a pain. Can we set up switches or clps?
 Yes, that's a very good idea. Having to edit the code manually makes it hard to use, so we should have CLPs for DisplayTime, ImagePath, and DisplayMode (random or sequential)
+
+4\. I want central management!
+What would be great is a central service that I can access to remotely see the health status of devices, current image on each of them, settings that I can remotely control, such as the time the image stays for, the ability to remotely adjust images, add banners and alerts, and so much more. A central management server would be the best solution for this, with a single RPi hosting a website that I can access directly to perform all these functions.
