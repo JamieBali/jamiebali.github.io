@@ -2,7 +2,8 @@
 layout: post
 title:  "Fun With Flags"
 date:   2025-04-17 16:00:00 +0000
-categories: AI
+description: "How small can a flag be before a dense neural net can no longer identify it?"
+categories: [AI, Classification, Neural Networks]
 ---
 
 I like neural networks. I think they are incredibly powerful and, while they have some obvious drawbacks like training data requirement, I think they have an incredible amount of Pros as well. This doc, however, is not an investigation into Neural networks. No, this is a ridiculous idea which came from a question - how small can a flag be before we can no longer identify what it is?
