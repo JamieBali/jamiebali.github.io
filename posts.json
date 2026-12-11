@@ -6,25 +6,8 @@
     "tags": [
       "Javascript"
     ],
+    "file": "2026-02-09-Colordle.markdown",
     "url": "post.html?id=Colordle"
-  },
-  {
-    "title": "LLMs for Classification",
-    "date": "2025-06-12T21:00:00+00:00",
-    "description": "Previously I looked at a couple of different ways of categorising support tickets from my old job. Since then I've had the de-identified dataset sat around with various new ways of possibly…",
-    "tags": [
-      "AI"
-    ],
-    "url": "post.html?id=SupportTickets-LLMs"
-  },
-  {
-    "title": "Recreating the Pokemon Snap Camera",
-    "date": "2025-05-24T16:00:00+00:00",
-    "description": "I had a plan for a game a while ago in which you play as a photographer working for a newspaper company. Your goal is to wander around, interviewing people, investigating, and most importantly taking…",
-    "tags": [
-      "Godot"
-    ],
-    "url": "post.html?id=GodotCamera"
   },
   {
     "title": "Categorising Support Ticket Quality",
@@ -33,7 +16,18 @@
     "tags": [
       "AI"
     ],
+    "file": "2025-05-30-SupportTicketCategorisation.markdown",
     "url": "post.html?id=SupportTicketCategorisation"
+  },
+  {
+    "title": "Recreating the Pokemon Snap Camera",
+    "date": "2025-05-24T16:00:00+00:00",
+    "description": "I had a plan for a game a while ago in which you play as a photographer working for a newspaper company. Your goal is to wander around, interviewing people, investigating, and most importantly taking…",
+    "tags": [
+      "Godot"
+    ],
+    "file": "2025-05-24-GodotCamera.markdown",
+    "url": "post.html?id=GodotCamera"
   },
   {
     "title": "Fun With Flags",
@@ -42,6 +36,7 @@
     "tags": [
       "AI"
     ],
+    "file": "2025-04-17-FunWithFlags.markdown",
     "url": "post.html?id=FunWithFlags"
   },
   {
@@ -51,6 +46,7 @@
     "tags": [
       "raspberry-pi"
     ],
+    "file": "2025-02-09-RPi-SQL.markdown",
     "url": "post.html?id=RPi-SQL"
   },
   {
@@ -60,6 +56,7 @@
     "tags": [
       "github"
     ],
+    "file": "2025-01-22-Duolingo-Streak-Counter.markdown",
     "url": "post.html?id=Duolingo-Streak-Counter"
   },
   {
@@ -69,6 +66,7 @@
     "tags": [
       "raspberry-pi"
     ],
+    "file": "2025-01-18-Digital-Signage.markdown",
     "url": "post.html?id=Digital-Signage"
   },
   {
@@ -78,6 +76,7 @@
     "tags": [
       "raspberry-pi"
     ],
+    "file": "2024-10-19-RPi-Config.markdown",
     "url": "post.html?id=RPi-Config"
   }
 ]
