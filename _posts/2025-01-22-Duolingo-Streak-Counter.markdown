@@ -2,7 +2,8 @@
 layout: post
 title:  "GitHub Actions and Duolingo"
 date:   2025-01-22 23:00:00 +0100
-categories: github
+description: "A banner for my Github profile to flex my Duolingo streak."
+categories: [Github]
 ---
 
 Some GitHub profiles are really cool. Mine is trash. Let's fix that. Obviously we can add badges, and blocks made by other people, but I want something unique. Something a bit more stand out.
@@ -27,7 +28,7 @@ We're building this as JS script so that it can be bundled into a webpage, so we
 
 # Second, the flag
 
-In the future we can look at getting this going to work for other countries, but for now I'm just hard-coding the flag of the language I'm learning, Magyarul.
+In the future we can look at getting this going to work for other countries, but for now I'm just hard-coding the flag of the language I'm learning, Hungarian.
 
 As we're building an SVG (and because the Hungarian flag is ultiamtely quite a simple tricolour), we can just create 3 rectangles within our SVG block
 
