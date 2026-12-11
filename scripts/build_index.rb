@@ -1,8 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Builds static-site/posts.json (the index) from the front matter of every file in
-# static-site/_posts. The post pages read the markdown straight from _posts, so there
+# Builds posts.json (the index) from the front matter of every file in _posts. The post pages read the markdown straight from _posts, so there
 # is only one copy of each post.
 # Standard library only. Run from anywhere: ruby scripts/build_index.rb
 
@@ -13,8 +12,17 @@ require 'time'
 require 'fileutils'
 
 ROOT      = File.expand_path('..', __dir__)
-SITE_DIR  = File.join(ROOT, 'static-site')
+# The site folder is the one holding _posts. On GitHub that is the repo root; in a local
+# copy laid out as <root>/static-site it is static-site. Override with: ruby build_index.rb <dir>
+SITE_DIR  = if ARGV[0]
+              File.expand_path(ARGV[0])
+            elsif File.directory?(File.join(ROOT, 'static-site', '_posts'))
+              File.join(ROOT, 'static-site')
+            else
+              ROOT
+            end
 POSTS_DIR = File.join(SITE_DIR, '_posts')
+abort "No _posts folder found in #{SITE_DIR}" unless File.directory?(POSTS_DIR)
 OUT_FILE  = File.join(SITE_DIR, 'posts.json')
 MAX_DESC  = 200
 
