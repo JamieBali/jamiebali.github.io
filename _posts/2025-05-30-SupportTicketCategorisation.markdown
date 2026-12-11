@@ -2,7 +2,8 @@
 layout: post
 title:  "Categorising Support Ticket Quality"
 date:   2025-05-24 16:00:00 +0000
-categories: AI
+description: "A collection of AI approaches to text quality classification."
+categories: [AI, Classification]
 ---
 
 Part of our termly review where I work, we have a bunch of analysis done on our ticket work including resolve counts, ticket prioritisation, and analysis of the "quality of support ticket comments". This sounds like it'd be quite arbitrary and subjective and yes it kind of is. We have a list of steps we should aim for, but there is no objective way of determining what makes a comment "good" or "bad" when it comes to characteristics like politeness, conciseness, etc...
