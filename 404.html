@@ -1,25 +1,16 @@
----
-permalink: /404.html
-layout: default
----
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <script>
+    // Old Jekyll URLs look like /category/2025/01/18/Title.html -> /post.html?id=Title
+    // (Assumes the site is served from the domain root, as jamiebali.github.io is.)
+    (function () {
+      var m = location.pathname.match(/\/(\d{4})\/(\d{2})\/(\d{2})\/([\w.-]+?)(?:\.html)?\/?$/);
+      location.replace(m ? "/post.html?id=" + encodeURIComponent(m[4]) : "/");
+    })();
+  </script>
+</head>
+<body><p>Redirecting… <a href="/">Home</a></p></body>
+</html>

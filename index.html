@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamie Bali</title>
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="filter-panel" aria-label="Toggle filters">
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+    <h1 class="site-title">Jamie Bali</h1>
+    <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="track"><span class="thumb"></span></span>
+    </button>
+  </header>
+
+  <aside id="filter-panel" class="filter-panel" hidden>
+    <fieldset>
+      <legend>Sort by date</legend>
+      <label><input type="radio" name="sort" value="desc" checked> Newest first</label>
+      <label><input type="radio" name="sort" value="asc"> Oldest first</label>
+    </fieldset>
+    <fieldset>
+      <legend>Posts per page</legend>
+      <label><input type="radio" name="per-page" value="5"> 5 (testing)</label>
+      <label><input type="radio" name="per-page" value="10"> 10</label>
+      <label><input type="radio" name="per-page" value="20" checked> 20</label>
+      <label><input type="radio" name="per-page" value="50"> 50</label>
+    </fieldset>
+    <fieldset>
+      <legend>Tags</legend>
+      <div id="tag-list" class="tag-list"></div>
+      <button id="clear-tags" class="text-btn" type="button">Clear tags</button>
+    </fieldset>
+  </aside>
+
+  <main class="content">
+    <p id="status" class="status" role="status">Loading…</p>
+    <ul id="grid" class="grid"></ul>
+    <nav id="pager" class="pager" aria-label="Pagination" hidden></nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>A simple blog I likely won't update very frequently.</p>
+  </footer>
+
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
