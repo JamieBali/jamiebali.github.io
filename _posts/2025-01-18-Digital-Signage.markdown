@@ -3,7 +3,7 @@ layout: post
 title:  "Digital Signage Driven Through Raspberry Pis"
 date:   2025-01-18 13:00:00 +0100
 description: "or; How to save on the insane price of Digital Signage by producing janky in-house solutions."
-categories: raspberry-pi
+categories: [Raspberry Pi]
 ---
 
 A few months ago I was investigating some digital signage solutions for work and came across a lot of resources and options that didn't fully fit the restrictive conditions I needed to produce a solution in. In addition to wanting to save as much as possible, and also in the interest of having a system like that that I want to keep for other purposes, I have opted to build an in-house solution.
