@@ -2,7 +2,7 @@
 layout: post
 title:  "Colordle makes my collegues very sad"
 date:   2026-02-09 19:00:00 +0000
-categories: Javascript
+tags: [Javascript, Games]
 ---
 
 Let me introduce you to a game called <a href="https://colordle.ryantanen.com/">Colordle</a>. Colordle is a simple game where you have to guess the name of a colour. The only clue you get is a percentage score of how close you were with your last guess (where 100% means you're spot on, and 0% means you're completely off).
