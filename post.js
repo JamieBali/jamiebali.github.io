@@ -25,7 +25,9 @@ async function load() {
   const post = (await index.json()).find((p) => p.url === `post.html?id=${id}`);
   if (!post) return fail("Post not found.");
 
-  if (!/^[\w.-]+$/.test(post.file || "")) return fail("Post not found.");
+  if (!/^[\w.-]+$/.test(post.file || "")) {
+    return fail("This post is missing from the index. Re-run scripts/build_index.rb and publish the new posts.json.");
+  }
   const res = await fetch(`_posts/${post.file}`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`_posts/${post.file} returned ${res.status}`);
   // Single source of truth: strip the front matter from the original post file.
@@ -52,5 +54,7 @@ async function load() {
 }
 
 load().catch((err) => {
-  statusEl.textContent = `Could not load post: ${err.message}. Serve this folder over HTTP (file:// is blocked by browsers).`;
+  statusEl.textContent = location.protocol === "file:"
+    ? "Could not load post: open this site through a web server, not as a file (browsers block file:// requests)."
+    : `Could not load post: ${err.message}`;
 });
