@@ -1,0 +1,37 @@
+name: Build blog index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_posts/**'
+      - 'scripts/build_index.rb'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Generate static-site/posts.json
+        run: ruby scripts/build_index.rb
+
+      - name: Commit updated index
+        run: |
+          git add static-site/posts.json
+          if git diff --cached --quiet -- static-site/posts.json; then
+            echo "Index unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update blog index [skip ci]"
+          git push
