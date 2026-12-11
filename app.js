@@ -166,5 +166,7 @@ fetch("posts.json", { cache: "no-cache" })
     render();
   })
   .catch((err) => {
-    statusEl.textContent = `Could not load posts: ${err.message}. Serve this folder over HTTP (file:// is blocked by browsers).`;
+    statusEl.textContent = location.protocol === "file:"
+      ? "Could not load posts: open this site through a web server, not as a file (browsers block file:// requests)."
+      : `Could not load posts: ${err.message}`;
   });
