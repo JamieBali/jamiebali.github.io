@@ -2,7 +2,8 @@
 layout: post
 title:  "Raspberry Pi Config"
 date:   2024-10-19 18:00:00 +0100
-categories: raspberry-pi
+description: "A dump of linux commands to be run when configuring new devices for my Raspberry Pi cluster in my homelab."
+categories: [Raspberry Pi, Homelab]
 ---
 
 This here is a list of some linux commands I've been running set set up a couple of the machines in my Raspberry Pi Cluster.
